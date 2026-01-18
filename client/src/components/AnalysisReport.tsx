@@ -80,24 +80,27 @@ export function AnalysisReport({ data }: AnalysisReportProps) {
               </div>
             </div>
             <div className="space-y-4">
-               <h4 className="font-semibold text-muted-foreground">Code Quality</h4>
-               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                 <Badge variant="outline" className="justify-between py-2 bg-background/50">
-                    <span>Readability</span>
-                    <span className="text-primary">{data.quality.readability}</span>
-                 </Badge>
-                 <Badge variant="outline" className="justify-between py-2 bg-background/50">
-                    <span>Maintainability</span>
-                    <span className="text-primary">{data.quality.maintainability}</span>
-                 </Badge>
-                 <Badge variant="outline" className="justify-between py-2 bg-background/50">
-                    <span>Performance</span>
-                    <span className="text-primary">{data.quality.performance}</span>
-                 </Badge>
-                 <Badge variant="outline" className="justify-between py-2 bg-background/50">
-                    <span>Complexity</span>
-                    <span className="text-primary">{data.quality.complexity}</span>
-                 </Badge>
+               <h4 className="font-semibold text-muted-foreground flex items-center gap-2">
+                 <Zap className="w-4 h-4 text-yellow-400" />
+                 Code Quality
+               </h4>
+               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                 <div className="p-3 rounded-lg bg-secondary/30 border border-border/50 hover-elevate transition-all">
+                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider mb-1">Readability</p>
+                    <p className="text-sm font-medium text-primary">{data.quality.readability}</p>
+                 </div>
+                 <div className="p-3 rounded-lg bg-secondary/30 border border-border/50 hover-elevate transition-all">
+                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider mb-1">Maintainability</p>
+                    <p className="text-sm font-medium text-primary">{data.quality.maintainability}</p>
+                 </div>
+                 <div className="p-3 rounded-lg bg-secondary/30 border border-border/50 hover-elevate transition-all">
+                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider mb-1">Performance</p>
+                    <p className="text-sm font-medium text-primary">{data.quality.performance}</p>
+                 </div>
+                 <div className="p-3 rounded-lg bg-secondary/30 border border-border/50 hover-elevate transition-all">
+                    <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider mb-1">Complexity</p>
+                    <p className="text-sm font-medium text-primary">{data.quality.complexity}</p>
+                 </div>
                </div>
             </div>
           </CardContent>
