@@ -50,7 +50,7 @@ export async function registerRoutes(
       `;
 
       const response = await openai.chat.completions.create({
-        model: "gpt-5.1",
+        model: "gpt-4o", // Changed from gpt-5.1 to gpt-4o for better availability
         messages: [{ role: "user", content: prompt }],
         response_format: { type: "json_object" },
         max_completion_tokens: 4096,
@@ -58,6 +58,7 @@ export async function registerRoutes(
 
       const content = response.choices[0].message.content;
       if (!content) {
+        console.error("Empty content from OpenAI");
         throw new Error("No response from AI");
       }
 
