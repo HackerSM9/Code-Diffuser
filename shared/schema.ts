@@ -36,7 +36,7 @@ export const analysisResponseSchema = z.object({
     currentLines: z.number(),
     netChange: z.number(),
     blankLines: z.number(),
-    codeLines: z.number(),
+    codeLines: z.union([z.number(), z.object({ previous: z.number(), current: z.number() })]),
   }),
   bugs: z.object({
     previous: z.array(z.string()),

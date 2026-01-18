@@ -46,6 +46,7 @@ export async function registerRoutes(
           "suggestions": ["suggestion 1", "suggestion 2"]
         }
         
+        CRITICAL: The "stats.codeLines" field MUST be a single number representing total lines of code across both, or just the current version. Do not return an object for "codeLines".
         Ensure valid JSON. Do not include markdown formatting.
       `;
 
