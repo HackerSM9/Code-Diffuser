@@ -20,7 +20,7 @@ export async function registerRoutes(
       const { previousCode, currentCode, language } = api.analyze.input.parse(req.body);
 
       const prompt = `
-        You are an expert code analyst. Compare the following two code snippets and provide a detailed analysis in JSON format.
+        You are an elite software architect and static analysis expert. Your task is to perform the most accurate semantic and structural code comparison possible between two versions of code.
         
         Previous Code:
         ${previousCode}
@@ -28,33 +28,46 @@ export async function registerRoutes(
         Current Code:
         ${currentCode}
         
-        Language: ${language || "Auto-detect"}
+        Language: ${language === "auto" ? "Auto-detect" : language}
+        
+        ANALYSIS REQUIREMENTS:
+        1. High-Level Summary: Provide a professional, concise, yet technically deep explanation of the primary objective of the changes. Avoid generic phrasing.
+        2. Stats Overview: Precisely count total lines, blank lines, and logical lines of code.
+        3. Diff Analysis: Generate a PERFECT line-by-line diff.
+           - "added": line exists only in Current.
+           - "removed": line exists only in Previous.
+           - "modified": line exists in both but has semantic changes.
+           - "unchanged": line is identical.
+           - Use null for line numbers that don't exist in that version.
+        4. Feature & Modification Analysis: Identify exactly which functions, classes, or logical blocks were refactored, optimized, or renamed. Be specific.
+        5. Bugs & Stability: Analyze both versions for logic errors, race conditions, or security flaws. Determine with absolute certainty which version is more robust.
         
         Return a JSON object with the following structure:
         {
-          "summary": "High-level summary of changes",
-          "similarity": 0-100 (number),
+          "summary": "Elite technical summary",
+          "similarity": 0-100,
           "diffs": [
-            { "originalLineNumber": number (or null), "modifiedLineNumber": number (or null), "type": "added"|"removed"|"modified"|"unchanged", "content": "line content" }
+            { "originalLineNumber": number|null, "modifiedLineNumber": number|null, "type": "added"|"removed"|"modified"|"unchanged", "content": "line content" }
           ],
           "features": { "added": [], "removed": [], "modified": [], "missing": [] },
           "modifications": { "refactored": [], "optimized": [], "renamed": [], "restructured": [] },
           "stats": { "previousLines": number, "currentLines": number, "netChange": number, "blankLines": number, "codeLines": number },
-          "bugs": { "previous": [], "current": [], "stability": "previous"|"current"|"equal", "reason": "why" },
-          "quality": { "readability": "score/analysis", "maintainability": "score/analysis", "performance": "score/analysis", "complexity": "score/analysis", "bestPractices": "score/analysis" },
-          "impact": { "performance": "analysis", "security": "analysis", "scalability": "analysis", "backwardCompatibility": "analysis" },
-          "suggestions": ["suggestion 1", "suggestion 2"]
+          "bugs": { "previous": [], "current": [], "stability": "previous"|"current"|"equal", "reason": "Detailed stability justification" },
+          "quality": { "readability": "Technical depth analysis", "maintainability": "Technical depth analysis", "performance": "Technical depth analysis", "complexity": "Technical depth analysis", "bestPractices": "Technical depth analysis" },
+          "impact": { "performance": "Analysis", "security": "Analysis", "scalability": "Analysis", "backwardCompatibility": "Analysis" },
+          "suggestions": ["Highly actionable optimization suggestions"]
         }
         
-        CRITICAL: The "stats.codeLines" field MUST be a single number representing total lines of code across both, or just the current version. Do not return an object for "codeLines".
-        Ensure valid JSON. Do not include markdown formatting.
+        CRITICAL: 
+        - Accuracy is paramount. Do not hallucinate line numbers or changes.
+        - "stats.codeLines" must be a single number (total SLOC of current version).
+        - Ensure valid JSON. Do not include markdown formatting.
       `;
 
       const response = await openai.chat.completions.create({
-        model: "gpt-4o", // Changed from gpt-5.1 to gpt-4o for better availability
+        model: "o3-mini", // Switching to o3-mini for maximum reasoning accuracy in analysis
         messages: [{ role: "user", content: prompt }],
         response_format: { type: "json_object" },
-        max_completion_tokens: 4096,
       });
 
       const content = response.choices[0].message.content;

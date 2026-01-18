@@ -8,6 +8,7 @@ import { Loader2, ArrowRightLeft, GitCompare } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const LANGUAGES = [
+  { value: "auto", label: "Auto-detect" },
   { value: "javascript", label: "JavaScript" },
   { value: "typescript", label: "TypeScript" },
   { value: "python", label: "Python" },
@@ -15,23 +16,10 @@ const LANGUAGES = [
   { value: "json", label: "JSON" },
 ];
 
-// Example code to populate the editors for demo purposes
-const EXAMPLE_PREV = `function calculateTotal(items) {
-  let total = 0;
-  for (let i = 0; i < items.length; i++) {
-    total += items[i].price;
-  }
-  return total;
-}`;
-
-const EXAMPLE_CURR = `const calculateTotal = (items) => {
-  return items.reduce((sum, item) => sum + item.price, 0);
-};`;
-
 export default function Home() {
-  const [previousCode, setPreviousCode] = useState(EXAMPLE_PREV);
-  const [currentCode, setCurrentCode] = useState(EXAMPLE_CURR);
-  const [language, setLanguage] = useState("javascript");
+  const [previousCode, setPreviousCode] = useState("");
+  const [currentCode, setCurrentCode] = useState("");
+  const [language, setLanguage] = useState("auto");
   
   const analyzeMutation = useAnalyzeCode();
 
