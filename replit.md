@@ -1,69 +1,99 @@
-# CodeDiff Analyzer
+# JEE Simulator
 
 ## Overview
 
-CodeDiff Analyzer is a web application that compares two code snippets and provides AI-powered analysis including diff visualization, code quality metrics, bug detection, and improvement suggestions. Users paste previous and current versions of code, select a programming language, and receive a comprehensive analysis report powered by OpenAI.
+JEE Simulator is a fully client-side, NTA JEE-Main-style Computer Based Test
+(CBT) experience. It loads exam papers from a single **fixed JSON v1.0
+schema**, renders questions one at a time with a live question palette,
+enforces the standard JEE marking scheme (+4 / -1 / 0), and only reveals
+correct answers and explanations after the candidate submits the exam.
 
-## User Preferences
+The app never depends on a backend for its core exam flow — everything
+(loading, validation, timing, autosave, scoring, review) runs in the browser.
 
-Preferred communication style: Simple, everyday language.
+## Data Contract
 
-## System Architecture
+The app accepts **exactly one** JSON shape, defined in
+`client/src/lib/exam/types.ts` and enforced by
+`client/src/lib/exam/validateExam.ts`:
 
-### Frontend Architecture
+```jsonc
+{
+  "schemaVersion": "1.0",
+  "appName": "JEE Simulator",
+  "exam": {
+    "examId": "string",
+    "examTitle": "string",
+    "examPattern": "JEE_MAIN",
+    "createdAt": "ISO-8601 string",
+    "durationMinutes": 180,
+    "sectionOrder": ["PHYSICS", "CHEMISTRY", "MATHEMATICS"],
+    "markingScheme": { "correct": 4, "incorrect": -1, "unattempted": 0 }
+  },
+  "questions": [ /* ExamQuestion[] — see types.ts */ ]
+}
+```
+
+Every question object (regardless of `type`) shares the exact same shape.
+Supported `type` values: `single_correct`, `multiple_correct`,
+`integer_numerical`, `assertion_reason`.
+
+The marking scheme is validated to always be `+4 / -1 / 0` — the schema is
+rejected otherwise. `schemaVersion` must be exactly `"1.0"`.
+
+A ready-to-use example exam is bundled at `client/public/sample-exam.json`
+and can be loaded via the "Local Import (Demo)" option on the landing screen.
+
+## Architecture
+
+### System Architecture
 - **Framework**: React 18 with TypeScript
-- **Routing**: Wouter (lightweight React router)
-- **State Management**: TanStack React Query for server state, local React state for UI
-- **Styling**: Tailwind CSS with CSS variables for theming, dark mode by default
-- **UI Components**: shadcn/ui component library (Radix UI primitives + Tailwind)
-- **Animations**: Framer Motion for smooth transitions
-- **Code Editing**: react-simple-code-editor with PrismJS syntax highlighting
-- **Build Tool**: Vite with path aliases (`@/` for client, `@shared/` for shared code)
+- **Routing**: Wouter (single route; the exam flow is a client-side state
+  machine, not multi-page)
+- **State Management**: Local React state + a dedicated `useExamSession` hook,
+  persisted to `localStorage` for autosave/resume
+- **Styling**: Tailwind CSS with CSS variables, dark exam theme by default
+- **UI Components**: shadcn/ui (Radix UI primitives + Tailwind)
+- **Build Tool**: Vite
 
-### Backend Architecture
-- **Runtime**: Node.js with Express 5
-- **Language**: TypeScript with ES modules
-- **API Design**: REST endpoints with Zod validation schemas shared between client and server
-- **AI Integration**: OpenAI API via Replit AI Integrations (environment variables `AI_INTEGRATIONS_OPENAI_API_KEY` and `AI_INTEGRATIONS_OPENAI_BASE_URL`)
+### Exam Engine (`client/src/lib/exam/`)
+- `types.ts` — the fixed v1.0 schema types (single source of truth)
+- `validateExam.ts` — structural + business-rule validation with detailed,
+  human-readable error paths
+- `scoreExam.ts` — pure scoring function implementing the fixed marking
+  scheme, including exact-set matching for `multiple_correct` and optional
+  `tolerance` for `integer_numerical`
+- `storage.ts` — localStorage persistence for the loaded exam JSON and the
+  in-progress session (responses, timer, navigation state)
 
-### Data Layer
-- **Database**: PostgreSQL with Drizzle ORM
-- **Schema Location**: `shared/schema.ts` - contains analysis request/response schemas and database tables
-- **Migrations**: Drizzle Kit (`npm run db:push`)
+### Exam UI (`client/src/components/exam/`)
+- `JsonLoader` — paste / upload / local-import + validation error screen
+- `ExamInstructions` — NTA-style instructions screen before the timer starts
+- `ExamHeader` / `ExamTimer` — sticky header with countdown timer
+- `QuestionCard` — renders all 4 question types from the same object shape
+- `QuestionPalette` — status-colored question grid, grouped by section
+- `NavigationControls` — Previous / Next / Mark for Review / Clear Response /
+  Save & Next / Submit
+- `SubmitConfirmDialog` — pre-submission confirmation with response summary
+- `ResultSummary` — score, accuracy, section-wise breakdown, time taken
+- `ReviewMode` — post-submission answer + explanation review, palette intact
 
-### Shared Code Pattern
-The `shared/` directory contains code used by both frontend and backend:
-- `schema.ts`: Zod schemas for validation and TypeScript types
-- `routes.ts`: API route definitions with method, path, and schemas
+### Backend
+A minimal Express server exists only to serve the built client and a health
+check endpoint (`/api/health`). No database or external API is required.
 
-### Key API Endpoint
-- `POST /api/analyze`: Accepts previous code, current code, and language. Returns comprehensive analysis including diffs, similarity score, bug detection, code quality metrics, and suggestions.
+## Local Development
 
-### Build System
-- Development: `tsx` for running TypeScript directly
-- Production: Vite builds frontend to `dist/public`, esbuild bundles server to `dist/index.cjs`
-- Allowlisted dependencies are bundled to reduce cold start times
+```bash
+npm install
+npm run dev      # starts the Express + Vite dev server on :5000
+npm run build    # production build (client + server bundle)
+npm start        # run the production build
+```
 
-## External Dependencies
+## Notes / Non-Goals
 
-### AI Services
-- **OpenAI API**: Used for code analysis via Replit AI Integrations. Requires `AI_INTEGRATIONS_OPENAI_API_KEY` and `AI_INTEGRATIONS_OPENAI_BASE_URL` environment variables.
-
-### Database
-- **PostgreSQL**: Primary data store. Requires `DATABASE_URL` environment variable.
-
-### Replit Integrations (Optional)
-The codebase includes pre-built integration utilities in `server/replit_integrations/`:
-- **Audio**: Voice chat with speech-to-text/text-to-speech (requires ffmpeg)
-- **Image**: Image generation via gpt-image-1
-- **Chat**: Conversation persistence
-- **Batch**: Rate-limited batch processing utilities
-
-These are scaffolded but not actively used in the main application flow.
-
-### Key NPM Packages
-- `drizzle-orm` + `drizzle-zod`: Database ORM with Zod schema generation
-- `@tanstack/react-query`: Async state management
-- `framer-motion`: Animations
-- `prismjs` + `react-simple-code-editor`: Code editing with syntax highlighting
-- `zod`: Schema validation (shared between client/server)
+- The JSON schema and marking scheme are intentionally fixed; the app does
+  not attempt to auto-detect or support alternative shapes/versions.
+- No user accounts, backend persistence, or multi-user features — this is a
+  self-contained simulator for practice purposes.

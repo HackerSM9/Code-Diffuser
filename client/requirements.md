@@ -1,7 +1,6 @@
 ## Packages
-framer-motion | Smooth animations for report sections
-prismjs | Syntax highlighting for code blocks
-react-simple-code-editor | Lightweight code editing component
+No extra packages beyond the shadcn/radix + lucide baseline are required for
+the JEE Simulator. All exam logic is implemented in plain TypeScript.
 
 ## Notes
 Tailwind Config - extend fontFamily:

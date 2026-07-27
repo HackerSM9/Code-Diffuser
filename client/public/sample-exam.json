@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.0",
+  "appName": "JEE Simulator",
+  "exam": {
+    "examId": "jee-main-2026-demo-01",
+    "examTitle": "JEE Main 2026 — Demo Mock Test (Paper 1)",
+    "examPattern": "JEE_MAIN",
+    "createdAt": "2026-07-01T00:00:00Z",
+    "durationMinutes": 60,
+    "sectionOrder": ["PHYSICS", "CHEMISTRY", "MATHEMATICS"],
+    "markingScheme": {
+      "correct": 4,
+      "incorrect": -1,
+      "unattempted": 0
+    }
+  },
+  "questions": [
+    {
+      "questionId": "PHY-Q1",
+      "section": "PHYSICS",
+      "type": "single_correct",
+      "questionNumber": 1,
+      "questionText": "A body of mass 2 kg is moving with a velocity of 3 m/s. What is its kinetic energy?",
+      "options": [
+        { "id": "A", "text": "3 J" },
+        { "id": "B", "text": "6 J" },
+        { "id": "C", "text": "9 J" },
+        { "id": "D", "text": "12 J" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "KE = 1/2 m v^2 = 0.5 x 2 x 3^2 = 9 J."
+    },
+    {
+      "questionId": "PHY-Q2",
+      "section": "PHYSICS",
+      "type": "multiple_correct",
+      "questionNumber": 2,
+      "questionText": "Which of the following are scalar quantities? (Select all that apply)",
+      "options": [
+        { "id": "A", "text": "Mass" },
+        { "id": "B", "text": "Velocity" },
+        { "id": "C", "text": "Work" },
+        { "id": "D", "text": "Force" }
+      ],
+      "correctAnswer": ["A", "C"],
+      "explanation": "Mass and Work are scalar quantities; velocity and force are vectors."
+    },
+    {
+      "questionId": "PHY-Q3",
+      "section": "PHYSICS",
+      "type": "integer_numerical",
+      "questionNumber": 3,
+      "questionText": "A stone is dropped from a height of 45 m. Taking g = 10 m/s^2, find the time (in seconds) taken to reach the ground.",
+      "correctAnswer": 3,
+      "tolerance": 0,
+      "explanation": "h = 1/2 g t^2 => 45 = 5 t^2 => t^2 = 9 => t = 3 s."
+    },
+    {
+      "questionId": "PHY-Q4",
+      "section": "PHYSICS",
+      "type": "assertion_reason",
+      "questionNumber": 4,
+      "questionText": "Read the Assertion (A) and Reason (R) given below and choose the correct option.",
+      "assertion": "A body can have zero velocity but non-zero acceleration.",
+      "reason": "Acceleration is the rate of change of velocity, which can be non-zero even at the instant velocity is zero (e.g., a ball thrown vertically up at the highest point).",
+      "options": [
+        { "id": "A", "text": "Both A and R are true and R is the correct explanation of A" },
+        { "id": "B", "text": "Both A and R are true but R is NOT the correct explanation of A" },
+        { "id": "C", "text": "A is true but R is false" },
+        { "id": "D", "text": "A is false but R is true" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "At the highest point of vertical motion, velocity is zero but gravitational acceleration continues to act, correctly explaining the assertion."
+    },
+    {
+      "questionId": "PHY-Q5",
+      "section": "PHYSICS",
+      "type": "single_correct",
+      "questionNumber": 5,
+      "questionText": "The SI unit of electric resistance is:",
+      "options": [
+        { "id": "A", "text": "Ampere" },
+        { "id": "B", "text": "Ohm" },
+        { "id": "C", "text": "Volt" },
+        { "id": "D", "text": "Watt" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Resistance is measured in Ohms (Ω) as per Ohm's Law V = IR."
+    },
+    {
+      "questionId": "CHE-Q1",
+      "section": "CHEMISTRY",
+      "type": "single_correct",
+      "questionNumber": 6,
+      "questionText": "Which of the following is the most electronegative element?",
+      "options": [
+        { "id": "A", "text": "Oxygen" },
+        { "id": "B", "text": "Nitrogen" },
+        { "id": "C", "text": "Fluorine" },
+        { "id": "D", "text": "Chlorine" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Fluorine has the highest electronegativity (3.98 on the Pauling scale) of all elements."
+    },
+    {
+      "questionId": "CHE-Q2",
+      "section": "CHEMISTRY",
+      "type": "multiple_correct",
+      "questionNumber": 7,
+      "questionText": "Which of the following are noble gases? (Select all that apply)",
+      "options": [
+        { "id": "A", "text": "Helium" },
+        { "id": "B", "text": "Neon" },
+        { "id": "C", "text": "Nitrogen" },
+        { "id": "D", "text": "Oxygen" }
+      ],
+      "correctAnswer": ["A", "B"],
+      "explanation": "Helium and Neon are noble gases (Group 18); Nitrogen and Oxygen are diatomic non-metals."
+    },
+    {
+      "questionId": "CHE-Q3",
+      "section": "CHEMISTRY",
+      "type": "integer_numerical",
+      "questionNumber": 8,
+      "questionText": "How many moles of H2O are produced when 2 moles of H2 react completely with excess O2 according to 2H2 + O2 -> 2H2O?",
+      "correctAnswer": 2,
+      "tolerance": 0,
+      "explanation": "The stoichiometric ratio of H2 to H2O is 1:1, so 2 moles of H2 yield 2 moles of H2O."
+    },
+    {
+      "questionId": "CHE-Q4",
+      "section": "CHEMISTRY",
+      "type": "assertion_reason",
+      "questionNumber": 9,
+      "questionText": "Read the Assertion (A) and Reason (R) given below and choose the correct option.",
+      "assertion": "Diamond is a good conductor of heat but a poor conductor of electricity.",
+      "reason": "In diamond, each carbon atom is covalently bonded to four other carbon atoms leaving no free electrons, while strong covalent bonding allows efficient transfer of vibrational energy.",
+      "options": [
+        { "id": "A", "text": "Both A and R are true and R is the correct explanation of A" },
+        { "id": "B", "text": "Both A and R are true but R is NOT the correct explanation of A" },
+        { "id": "C", "text": "A is true but R is false" },
+        { "id": "D", "text": "A is false but R is true" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "The absence of free electrons explains poor electrical conductivity, and rigid covalent bonding explains good thermal conductivity via lattice vibrations."
+    },
+    {
+      "questionId": "CHE-Q5",
+      "section": "CHEMISTRY",
+      "type": "single_correct",
+      "questionNumber": 10,
+      "questionText": "The pH of a neutral aqueous solution at 25°C is:",
+      "options": [
+        { "id": "A", "text": "0" },
+        { "id": "B", "text": "7" },
+        { "id": "C", "text": "14" },
+        { "id": "D", "text": "1" }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Pure water at 25°C has [H+] = 10^-7 M, giving pH = 7 (neutral)."
+    },
+    {
+      "questionId": "MAT-Q1",
+      "section": "MATHEMATICS",
+      "type": "single_correct",
+      "questionNumber": 11,
+      "questionText": "If f(x) = x^2 + 3x + 2, what is f(2)?",
+      "options": [
+        { "id": "A", "text": "8" },
+        { "id": "B", "text": "10" },
+        { "id": "C", "text": "12" },
+        { "id": "D", "text": "14" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "f(2) = 4 + 6 + 2 = 12."
+    },
+    {
+      "questionId": "MAT-Q2",
+      "section": "MATHEMATICS",
+      "type": "multiple_correct",
+      "questionNumber": 12,
+      "questionText": "Which of the following numbers are prime? (Select all that apply)",
+      "options": [
+        { "id": "A", "text": "7" },
+        { "id": "B", "text": "9" },
+        { "id": "C", "text": "11" },
+        { "id": "D", "text": "15" }
+      ],
+      "correctAnswer": ["A", "C"],
+      "explanation": "7 and 11 are prime numbers; 9 = 3x3 and 15 = 3x5 are composite."
+    },
+    {
+      "questionId": "MAT-Q3",
+      "section": "MATHEMATICS",
+      "type": "integer_numerical",
+      "questionNumber": 13,
+      "questionText": "Find the value of the definite integral of 2x dx from x = 0 to x = 3.",
+      "correctAnswer": 9,
+      "tolerance": 0,
+      "explanation": "Integral of 2x dx = x^2. Evaluating from 0 to 3 gives 9 - 0 = 9."
+    },
+    {
+      "questionId": "MAT-Q4",
+      "section": "MATHEMATICS",
+      "type": "assertion_reason",
+      "questionNumber": 14,
+      "questionText": "Read the Assertion (A) and Reason (R) given below and choose the correct option.",
+      "assertion": "The sum of the first n natural numbers is n(n+1)/2.",
+      "reason": "This formula can be derived using the technique of pairing the first and last terms of the arithmetic series.",
+      "options": [
+        { "id": "A", "text": "Both A and R are true and R is the correct explanation of A" },
+        { "id": "B", "text": "Both A and R are true but R is NOT the correct explanation of A" },
+        { "id": "C", "text": "A is true but R is false" },
+        { "id": "D", "text": "A is false but R is true" }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Gauss's pairing method (1+n, 2+(n-1), ...) directly derives the formula n(n+1)/2, correctly explaining the assertion."
+    },
+    {
+      "questionId": "MAT-Q5",
+      "section": "MATHEMATICS",
+      "type": "single_correct",
+      "questionNumber": 15,
+      "questionText": "What is the value of sin(90°)?",
+      "options": [
+        { "id": "A", "text": "0" },
+        { "id": "B", "text": "0.5" },
+        { "id": "C", "text": "1" },
+        { "id": "D", "text": "Undefined" }
+      ],
+      "correctAnswer": "C",
+      "explanation": "sin(90°) = 1 by definition of the sine function on the unit circle."
+    }
+  ]
+}
